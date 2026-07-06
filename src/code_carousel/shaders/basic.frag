@@ -40,7 +40,9 @@ void main(void)
 	vec4 pLS = (vCoordLS / vCoordLS.w)*0.5 + 0.5;
 
 	// [0, 1] RGB -> [-1, 1]
-	vec3 N = normalize(texture(uNormalMap, vTexCoord.xy).xyz * 2.0 - 1.0);
+	vec3 N = texture(uNormalMap, vTexCoord.xy).xyz;
+	bool hasNormalMap = dot(N, N) > 0.0001;	// if not, set flat normal
+	N = hasNormalMap ? normalize(N * 2.0 - 1.0) : vec3(0.0, 0.0, 1.0);
 	vec3 L = normalize(vLdirTS);
 	vec3 V = normalize(vVdirTS);
 
@@ -48,7 +50,8 @@ void main(void)
 	float ambient = 0.15;
 
 	float lit = VSM_lit(texture(uShadowMap, pLS.xy).xy, pLS.z);
-	vec3 ph = phong(L, V, N, lightColor, tex.xyz, 32, 0.8);
+	float specFactor = hasNormalMap ? 0.8 : 0.0;	// no specular for terrain
+	vec3 ph = phong(L, V, N, lightColor, tex.xyz, 32, specFactor);
 
 	vec3 norWS = normalize(vTBN * N);
 	vec3 spots_tot = vec3(0.0);

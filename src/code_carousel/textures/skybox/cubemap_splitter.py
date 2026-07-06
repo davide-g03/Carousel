@@ -24,7 +24,7 @@ def split_cubemap(image_path, output_dir):
 		face_size = width // 4
 		print(f"Detected HORIZONTAL layout (4x3). Face size: {face_size}x{face_size}")
 		
-		# Semplici moltiplicatori (colonna, riga)
+		# (col, row)
 		face_multipliers = {
 			'posx': (2, 1),  # right
 			'negx': (0, 1),  # left
@@ -39,7 +39,7 @@ def split_cubemap(image_path, output_dir):
 		face_size = width // 3
 		print(f"Detected VERTICAL layout (3x4). Face size: {face_size}x{face_size}")
 		
-		# Semplici moltiplicatori (colonna, riga)
+		# (col, row)
 		face_multipliers = {
 			'posy': (1, 0),  # top
 			'negx': (0, 1),  # left

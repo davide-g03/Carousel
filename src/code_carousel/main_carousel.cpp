@@ -371,12 +371,12 @@ void render_scene(render_context ctx) {
 
 		ctx.r_terrain.bind();
 		if (!ctx.depth_pass) {
-			glUniform1i(ctx.sh["uTexScale"], 8);
+			glUniform1i(ctx.sh["uTexScale"], 10);
 
 			glActiveTexture(GL_TEXTURE0);
 			glBindTexture(GL_TEXTURE_2D, ctx.r_terrain.mater.base_color_texture);
 			glActiveTexture(GL_TEXTURE1);
-			glBindTexture(GL_TEXTURE_2D, ctx.r_terrain.mater.normal_texture);
+			glBindTexture(GL_TEXTURE_2D, 0);	// no specular for terrain
 		}
 		glUniformMatrix4fv(ctx.sh["uModel"], 1, GL_FALSE, &stack.m()[0][0]);
 
